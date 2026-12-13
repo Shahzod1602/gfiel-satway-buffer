@@ -2,11 +2,11 @@
 set -eu
 cd "${0:A:h}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-mkdir -p .private
-chmod 700 .private
+mkdir -p .private.nosync
+chmod 700 .private.nosync
 if ! curl -sf http://127.0.0.1:4837/state >/dev/null; then
   if ! launchctl list online.satway.gfiel >/dev/null 2>&1; then
-    launchctl submit -l online.satway.gfiel -o "$PWD/.private/service.log" -e "$PWD/.private/service.err" -- /bin/sh -c 'cd "$1" && exec "$2" server.mjs' gfiel "$PWD" "$(command -v node)"
+    launchctl submit -l online.satway.gfiel -o "$PWD/.private.nosync/service.log" -e "$PWD/.private.nosync/service.err" -- /bin/sh -c 'cd "$1" && exec "$2" server.mjs' gfiel "$PWD" "$(command -v node)"
   fi
   for i in {1..60}; do
     curl -sf http://127.0.0.1:4837/state >/dev/null && break

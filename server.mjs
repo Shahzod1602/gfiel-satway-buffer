@@ -4,7 +4,8 @@ import path from 'node:path'
 import {BufferAPI,captions,check,hash,Issue,refill,slot} from './queue.mjs'
 
 process.umask(0o077)
-const dir='.private/', db=dir+'queue.json', secret=dir+'token'
+const dir='.private.nosync/', db=dir+'queue.json', secret=dir+'token'
+if(!fs.existsSync(db) && fs.existsSync('.private/queue.json')) throw new Error('Avval eski navbatni .private.nosync papkasiga ko‘chiring.')
 fs.mkdirSync(dir,{recursive:true,mode:0o700})
 function atomic(file,data){
   fs.writeFileSync(file+'.tmp',data,{mode:0o600,flush:true})
@@ -46,6 +47,7 @@ async function sync(){
     const next=new Date(slot([],Date.now()-86400000)).getTime()+300000
     s.next=Math.min(Date.now()+4*3600000,next>Date.now()?next:Infinity)
   }catch(e){
+    if(!(e instanceof Issue)) console.error(new Date().toISOString(),e.name,e.code,e.cause?.code,e.cause?.errors?.map(a=>a.code),e.stack?.split('\n').filter(l=>l.includes('queue.mjs:')||l.includes('server.mjs:')).map(l=>l.split('/').pop()))
     s.error=e instanceof Issue?e.message:'Aloqa yoki fayl xatosi. Jarayon qayta tekshiriladi.'
     s.fail=(s.fail||0)+1
     s.blocked=Date.now()+(e.wait||0)*1000

@@ -90,7 +90,7 @@ export class BufferAPI {
   }
 }
 const normalize=t=>t?.normalize().trim().replace(/\s+/g,' ')
-export async function refill(s,api,save,read=id=>readFileSync('.private/'+id+'.mp4'),now=Date.now){
+export async function refill(s,api,save,read=id=>readFileSync('.private.nosync/'+id+'.mp4'),now=Date.now){
   const c=await api.target()
   check(!s.channel||s.channel===c.id,'Kanal ID o‘zgardi. Avtomatika to‘xtadi.')
   s.channel=c.id

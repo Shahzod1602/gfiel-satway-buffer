@@ -23,7 +23,7 @@ SHA-256 takroriy fayllarni aniqlaydi. Ishchi mavjud navbat va sana bo‘yicha ox
 
 ## Maxfiylik va sinov
 
-Server faqat 127.0.0.1 da tinglaydi. Ishonchli shaxsiy Mac’da ishlating. Shu qurilmadagi jarayonlar lokal interfeysga kira oladi. `.private/` (0700) ichida media, navbat va kalit (0600, shifrlanmagan) saqlanadi. Papkani ulashmang, bulut bilan sinxronlash sozlamalarini tekshiring. Video bevosita Buffer upload xizmatiga yuboriladi.
+Server faqat 127.0.0.1 da tinglaydi. Ishonchli shaxsiy Mac’da ishlating. Shu qurilmadagi jarayonlar lokal interfeysga kira oladi. `.private.nosync/` (0700) ichida media, navbat va kalit (0600, shifrlanmagan) saqlanadi. Papkani ulashmang, bulut bilan sinxronlash sozlamalarini tekshiring. Video bevosita Buffer upload xizmatiga yuboriladi.
 
 `node --test queue.test.mjs` tarmoqsiz ishlaydi. Testlar jonli API ruxsatlarini tasdiqlamaydi.
 
